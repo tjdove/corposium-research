@@ -1,6 +1,9 @@
 # Corposium Research — Soros/ERM Stablecoin Depeg Simulator
 ## Project Charter (v0.6 — 2026-10-15)
 
+> **Paused.** Further development and publication are paused pending additional experimental
+> testing. The dates below are the original plan, kept as a record; none is current.
+
 Owner: Tim Dove · Dev manager: Claude · Business ops: Muse (Meta)
 
 ---

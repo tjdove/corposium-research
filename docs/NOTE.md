@@ -6,6 +6,15 @@
 Curve, Chainlink and Circle figures, replayed against USDC's March 2023 depeg. Every number
 regenerates from one command.*
 
+> **Status: unpublished working draft, paused** pending additional experimental testing. It
+> has not been peer reviewed. Read it with three cautions. (1) Pool depth, selling pace and
+> buyers' capital were all fitted to the March 2023 event, including in the runs where the
+> observed price series is not fed in. (2) The Monday reopening time is an input, so the
+> closed-channel recovery at 85.3 h is not an independent match. (3) "Every rule-based
+> defender" in §6 means the policies in Figure 3 only: in the pace-ratio sweep
+> ([figure](figures/pace_ratio.png)), slower-spending defenders do recover against an
+> attacker selling 2% per step.
+
 ---
 
 ## Abstract

@@ -1,5 +1,9 @@
 # Validation: the USDC depeg of 10–14 March 2023
 
+> **Reading note.** By the project's later definition (`docs/PROCESS.md`, L-19) this is a
+> calibration replay, not a validation: its targets were used in fitting. The title and the
+> dated record below are kept as written.
+
 Story 2.5. Does the calibrated model reproduce the shape of a real depeg? Short answer:
 **it gets the timing of the trough (which was fitted) and the return to the band after
 the bank reopening; it does not get the depth of the trough, and much of the later

@@ -3,9 +3,9 @@
 A deterministic, agent-based simulator of a stablecoin defending its peg: an attacker
 sells into an on-chain pool while the issuer defends with a buying budget and a
 redemption channel, and arbitrageurs and believers in the peg trade around them.
-Calibrated to USDC's March 2023 depeg, it comes within 235 bps of the observed trough
-once one buyer who expects par is added, and it maps the 1992 sterling crisis onto the
-same mechanics.
+It is calibrated to one event, USDC's March 2023 depeg. Its agreement with that event is
+a fit, not a prediction, and it has not been validated against independent data. It also
+borrows its framing from the 1992 sterling crisis.
 Every figure and number below is regenerated from a named, hashed scenario by one
 command, `make figures`.
 
@@ -15,7 +15,9 @@ command, `make figures`.
 make figures   # every figure sweep, then all 25 committed figures and the 6 fit records: 22 min on 12 cores
 ```
 
-**Status:** pre-alpha, research note in preparation (target 2026-11-01). MIT licensed.
+**Status:** open-source research prototype, paused. Further development and publication
+are paused pending additional experimental testing. The research note in this repository
+is an unpublished draft, and dates in the planning documents are historical. MIT licensed.
 
 ## Quick start
 
@@ -26,7 +28,7 @@ git clone https://github.com/tjdove/corposium-research.git
 cd corposium-research
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # ~70 s on a clean venv without a pip cache
-pytest                           # 773 tests, ~15 s
+pytest                           # 1,033 tests
 python run.py scenarios/soros-baseline.yaml
 ```
 
@@ -58,17 +60,21 @@ output (everything except `manifest.json`'s `created_utc`).
 
 ## Results so far
 
-Interim results; the reasoning behind each is in [`docs/FINDINGS.md`](docs/FINDINGS.md),
+Interim model results, not established conclusions: each describes what this model did at
+the settings tested. The reasoning behind each is in [`docs/FINDINGS.md`](docs/FINDINGS.md),
 and every figure with its source and caption is in
 [`docs/figures/README.md`](docs/figures/README.md).
 
-**Validation: USDC, March 2023** (the figure above). Observed USDC/USD hourly closes
+**Calibration replay: USDC, March 2023** (the figure above; files named "validation"
+predate this wording). Observed USDC/USD hourly closes
 (blue) and the simulated AMM price (black), in bps from par. With one par-expecting
 buyer fitted to the replay, the simulated trough is −1,138 bps against −1,373 bps
-observed, and from 35 h to 49 h the two paths lie on each other. Without that buyer the
-model's trough is four times too deep: the depth of a depeg is set by the attacker
-against everyone who believes the promise. See
-[the validation finding and its confirmation](docs/FINDINGS.md#f-08--the-replay-fails-validation-the-model-has-no-buyer-of-the-discounted-promise).
+observed. The buyer's capital was fitted to that trough, and the observed series is also
+the model's reference price, so the overlap from 35 h to 49 h is partly the input showing
+through. With the reference fixed at par instead, this single-buyer trough is only −607 bps.
+A four-price ladder of buyers, also fitted, reaches −1,279 bps on that test but returns to
+par about two days too early. Without any such buyer the model's trough is four times too
+deep. See [the replay finding and its confirmation](docs/FINDINGS.md#f-08--the-replay-fails-validation-the-model-has-no-buyer-of-the-discounted-promise).
 
 ![Time to parity over pool depth and attacker capital](docs/figures/time_to_parity_ou.png)
 
@@ -84,10 +90,12 @@ See [the clock finding and its refinement](docs/FINDINGS.md#f-11-refinement-2026
 
 **Spend slower than the attacker sells.** Against an attack equal to the issuer's whole
 budget plus reserves, what decides time to parity is the defender's spending pace
-relative to the attacker's selling pace; the trigger level does not matter. Against the
+relative to the attacker's selling pace. The trigger levels could not be compared, because
+the attacker's first sale crossed all of them. Against the
 slower of two attackers, a defender at a quarter of its pace is back in 2.0 h, at half
 in 7.9 h, at equal pace in 47.1 h (past the 37 h deadline), and from 1.5× up never
-([`pace_ratio.png`](docs/figures/pace_ratio.png)).
+([`pace_ratio.png`](docs/figures/pace_ratio.png)). This covers one attack size at one pool
+depth; how far it extends to slower attackers is an open question.
 
 ## Scenarios
 
@@ -102,7 +110,7 @@ One YAML file per scenario; every value's source is in the file's header. The ha
 | `scenarios/calibrated-baseline-ou.yaml` | `calibrated-baseline` with a reference price that mean-reverts to par (fitted from the calm series, half-life 1.4 h) instead of a random walk | `741f1bdd0012` |
 | `scenarios/calibrated-baseline-lp.yaml` | `calibrated-baseline-ou` plus a liquidity provider who owns half the pool and pulls it while the price is more than 5% below par (share, threshold and pace are assumptions) | `4707a65abb67` |
 | `scenarios/calibrated-stress.yaml` | `calibrated-baseline` at the stress-window volatility (24.5× calm) | `17b24b458e47` |
-| `scenarios/usdc-2023.yaml` | Replay of the observed USDC/USD series, 10–13 March 2023: the validation run | `2c3aeaa9825d` |
+| `scenarios/usdc-2023.yaml` | Replay of the observed USDC/USD series, 10–13 March 2023: the calibration replay | `2c3aeaa9825d` |
 | `scenarios/soros-1992.yaml` | Black Wednesday, 16 September 1992, as ratios of capital, budget, reserves and depth | `f4e26ae66440` |
 | `scenarios/soros-1992-no-defense.yaml` | The 1992 counterfactual: no market buying, no rate rise, only the reserve | `516edaef4795` |
 | `scenarios/policies/early-aggressive.yaml` | Calibrated baseline; defender enters at −0.5% and spends half its remaining budget per step | `2ea789dddc6c` |
@@ -159,7 +167,7 @@ All committed figures, with source, caption and the finding each supports:
 ## Further reading
 
 - [`docs/FINDINGS.md`](docs/FINDINGS.md) — what the model has shown, in the order it was learned
-- [`docs/NOTE.md`](docs/NOTE.md) — the research note (outline now; the note itself in the final weeks)
+- [`docs/NOTE.md`](docs/NOTE.md) — the research note (unpublished draft, paused)
 - [`docs/BACKGROUND.md`](docs/BACKGROUND.md) — the 1992 ERM crisis and how it maps to the simulator
 - [`docs/USDC-2023.md`](docs/USDC-2023.md) — the March 2023 USDC depeg, the event the model is tested against
 - [`docs/GUIDE.md`](docs/GUIDE.md) — the findings in plain words

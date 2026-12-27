@@ -6,14 +6,18 @@ source for the site page, the one-pager and the launch thread.
 **Read with:** [`BACKGROUND.md`](BACKGROUND.md) (1992), [`USDC-2023.md`](USDC-2023.md) (the test case),
 [`NOTE.md`](NOTE.md) (the research note), [`FINDINGS.md`](FINDINGS.md) (every finding, with its evidence).
 
+> **Paused.** Further development and publication are paused pending additional experimental
+> testing. The "claims" below describe what this model did at the settings tested, not
+> established facts about stablecoins.
+
 ---
 
 ## The project in one paragraph
 
 A stablecoin is a promise: one token is worth one dollar. In 1992 the British government
 made a similar promise about the pound and lost it to speculators. We built a small
-simulator of a stablecoin under pressure, set every dial to a public number, checked it
-against the one time a big stablecoin actually broke (USDC, March 2023), and then asked it
+simulator of a stablecoin under pressure, set its dials from public numbers where we could,
+fitted the rest to one real event (USDC, March 2023), and then asked it
 the 1992 question: what breaks a peg? It gave five answers worth publishing. One of them
 says the 1992 story doesn't fit crypto the way people assume.
 
@@ -95,8 +99,8 @@ real timing.
 believes the promise. Not mainly by the issuer. Not mainly by the pool.
 
 **The honest part.** We fitted the believers' size to the real low, so matching it isn't
-proof on its own. What isn't fitted: the timing came out right, and the shape of the
-recovery got better. And nobody knows where the real buyers' money sat; the four entry
+proof on its own. The selling speed was also fitted, to the timing of the low, and part of
+the recovery's shape came from feeding the model the real price. And nobody knows where the real buyers' money sat; the four entry
 prices are our assumption, stated as one.
 
 *In the note: §3, Figures 1 and 1b.*
